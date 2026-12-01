@@ -1,56 +1,37 @@
 # RestoConnect
 
-RestoConnect is a full-stack restaurant management platform with:
+Full-stack restaurant management platform featuring ordering, table reservations, menu management, and staff administration dashboards, built with React, Express, MongoDB, and Redis.
 
-- `Frontend/`: React + Vite client
-- `Backend/`: Express + MongoDB API
-- `docker-compose.yml`: local production-style stack with frontend, backend, MongoDB, and Redis
+**Live Demo:** [restoconnect.vercel.app](https://restoconnect.vercel.app)
 
-## Production readiness changes
+## Architecture & Stack
 
-- Runtime configuration moved into environment variables
-- Frontend hardcoded API URLs removed
-- Backend hardcoded database origin, CORS origin, session secret, JWT secret fallback, and email credential fallback removed
-- Production-safe cookie, proxy, and CORS configuration added
-- Dockerfiles added for frontend and backend
-- Vercel SPA rewrite config added for frontend deployment
-- Render blueprint added for backend deployment
+- **Frontend (`Frontend/`)**: React 19, Vite, Redux Toolkit, React Router, Recharts & Chart.js, Stripe Elements, Vitest + React Testing Library
+- **Backend (`Backend/`)**: Node.js, Express, MongoDB (Mongoose), Redis caching & sessions (`connect-redis`), GraphQL (`express-graphql`), Swagger/OpenAPI docs (`swagger-ui-express`), JWT + CSRF + bcrypt auth, Stripe payments, Jest + Supertest
+- **Infrastructure**: Docker & Docker Compose (`docker-compose.yml`), GitHub Actions CI (`.github/workflows`), Vercel (frontend) & Render (`render.yaml`)
 
-## Quick start
+## Quick Start
 
-### Frontend
-
-1. Copy values from [Frontend/env.example](Frontend/env.example).
-2. Run:
-
-```bash
-cd Frontend
-npm install
-npm run dev
-```
-
-### Backend
-
-1. Copy values from [Backend/env.example](Backend/env.example).
-2. Run:
-
-```bash
-cd Backend
-npm install
-npm run dev
-```
-
-## Docker
-
-Use the compose setup for a local production-like environment:
-
+### Docker Compose (Frontend + Backend + MongoDB + Redis)
 ```bash
 cp docker-compose.env.example .env
 docker compose up --build
 ```
+The frontend runs at `http://localhost:8080`.
 
-The frontend will be available at `http://localhost:8080`.
+### Local Development
+```bash
+# Backend
+cd Backend && cp env.example .env && npm install && npm run dev
 
-## Deployment
+# Frontend
+cd Frontend && cp env.example .env && npm install && npm run dev
+```
 
-Full deployment instructions live in [DEPLOYMENT.md](DEPLOYMENT.md).
+### Tests
+```bash
+npm run test:backend
+npm run test:frontend
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) and [TESTING.md](TESTING.md) for full details.
